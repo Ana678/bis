@@ -8,7 +8,7 @@
 const LOJA = {
   nome: "ecológica",
   whatsapp: "5584998422170", // 55 + DDD + número
-  modelo: "cintura 68 cm, quadril 100 cm",
+  modelo: "busto 80 cm, cintura 68 cm, quadril 100 cm",
   versaoDeTeste: false,
 };
 
@@ -230,7 +230,7 @@ const PECAS = [
     categoria: "blusas",
     tamanho: "P/M",
     filtro: ["P", "M"],
-    preco: 25,
+    preco: 20,
     medidas: "",
     tecido: "",
     estado: "",
@@ -389,7 +389,7 @@ const PECAS = [
     categoria: "blusas",
     tamanho: "P/M",
     filtro: ["P", "M"],
-    preco: 15,
+    preco: 10,
     medidas: "",
     tecido: "",
     estado: "",
@@ -404,7 +404,7 @@ const PECAS = [
     categoria: "calcas",
     tamanho: "M/38",
     filtro: "M",
-    preco: 30,
+    preco: 25,
     medidas: "",
     tecido: "",
     estado: "",

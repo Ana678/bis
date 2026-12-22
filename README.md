@@ -13,6 +13,8 @@ Feito em HTML, CSS e JavaScript, sem instalação: abra o `index.html` no navega
 | `css/`, `js/` | visual e funcionamento do site |
 | `fontes/` | letras Caprasimo e Hanken Grotesk (licença SIL Open Font) |
 
+Ícones do carrinho, das setas, da lixeira e de fechar: [Lucide](https://lucide.dev) (licença ISC).
+
 ## Dia a dia
 
 - **Vendeu uma peça:** em `pecas.js`, troque `vendida: false` por `vendida: true`.
