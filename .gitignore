@@ -6,5 +6,9 @@ referencias/
 node_modules/
 .DS_Store
 
-# Originais do WhatsApp: o site usa as cópias .webp
+# Fotos originais: o site usa as cópias .webp
 roupas/WhatsApp*
+roupas/*.jpeg
+
+# Vídeos de divulgação: ficam só no computador
+divulgacao/

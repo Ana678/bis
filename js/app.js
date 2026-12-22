@@ -49,7 +49,7 @@
       const url = naInternet ? `\n${location.href.split("#")[0]}#/peca/${p.id}` : "";
       return `• ${p.nome} (tamanho ${tamanhoDe(p)}): ${p.preco == null ? "preço a consultar" : reais(p.preco)}${url}`;
     });
-    const texto = `Oi! Vim pelo site da ${LOJA.nome} e quero estas peças:\n\n${linhas.join("\n")}\n\nTotal: ${totalDe(pecas)}\n\nAinda estão disponíveis?`;
+    const texto = `Oi! Vim pelo site do ${LOJA.nome} e quero estas peças:\n\n${linhas.join("\n")}\n\nTotal: ${totalDe(pecas)}\n\nAinda estão disponíveis?`;
     return conversa(texto);
   }
 
@@ -58,8 +58,8 @@
     const [, tipo, id] = location.hash.split("/");
     const p = tipo === "peca" && achar(id);
     document.getElementById("ajuda-whats").href = conversa(p
-      ? `Oi! Estou vendo a peça "${p.nome}" (tamanho ${tamanhoDe(p)}) no site da ${LOJA.nome} e queria falar com vocês.`
-      : `Oi! Estou no site da ${LOJA.nome} e queria falar com vocês.`);
+      ? `Oi! Estou vendo a peça "${p.nome}" (tamanho ${tamanhoDe(p)}) no site do ${LOJA.nome} e queria falar com vocês.`
+      : `Oi! Estou no site do ${LOJA.nome} e queria falar com vocês.`);
     ajuda.showModal();
     ajuda.querySelector(".ajuda-corpo").scrollTop = 0;
   }
@@ -183,7 +183,7 @@
       <section class="como" aria-labelledby="t-como">
         <h2 id="t-como">como comprar</h2>
         <ol><li><strong>Escolha</strong> Abra a peça para ver as fotos e o tamanho de perto.</li>
-        <li><strong>Ponha na sacola</strong> Pode juntar quantas peças quiser.</li>
+        <li><strong>Coloque na sacola</strong> Pode juntar quantas peças quiser.</li>
         <li><strong>Chame no WhatsApp</strong> O pedido vai pronto. Pagamento e entrega são combinados por lá.</li></ol>
       </section>`;
     ajustarSetas();
@@ -207,7 +207,7 @@
     if (p.vendida) return `<p class="botao parado">vendida</p>`;
     return sacola.includes(p.id)
       ? `<a class="botao" href="#/sacola">ver sacola</a>`
-      : `<button type="button" class="botao" data-por="${p.id}">pôr na sacola</button>`;
+      : `<button type="button" class="botao" data-por="${p.id}">colocar na sacola</button>`;
   }
 
   function peca(id) {
@@ -438,6 +438,7 @@
 
   let anterior = null;
   let alturaVitrine = 0;
+  let peloLogo = false;
   const ladoArara = {};
 
   function rota(primeira) {
@@ -455,7 +456,8 @@
       : naoAchei();
     document.title = titulo ? `${titulo} | ${LOJA.nome}` : LOJA.nome;
 
-    const voltou = !tipo && anterior && anterior.startsWith("peca/");
+    const voltou = !tipo && !peloLogo && anterior && anterior.startsWith("peca/");
+    peloLogo = false;
     if (voltou) app.querySelectorAll("[data-cat]").forEach((u) => { u.scrollLeft = ladoArara[u.dataset.cat] || 0; });
     if (primeira !== true) app.querySelector("h1").focus({ preventScroll: true });
     scrollTo({ top: voltou ? alturaVitrine : 0, behavior: "instant" });
@@ -509,6 +511,13 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-ajuda]")) abrirAjuda();
     else if (e.target === ajuda || e.target.closest("[data-fechar]")) ajuda.close();
+  });
+
+  document.querySelector(".logo").addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (anterior) { peloLogo = true; return; }
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: parado.matches ? "instant" : "smooth" });
   });
 
   addEventListener("hashchange", () => { ajuda.close(); zoom.close(); rota(); });

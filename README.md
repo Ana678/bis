@@ -1,4 +1,4 @@
-# Ecológica
+# Bis Brechó
 
 Site de brechó com vitrine, página da peça e sacola. O pedido é fechado pelo WhatsApp.
 Feito em HTML, CSS e JavaScript, sem instalação: abra o `index.html` no navegador.

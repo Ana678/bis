@@ -6,7 +6,7 @@
    filtro: letra usada no filtro quando o tamanho é em número. */
 
 const LOJA = {
-  nome: "ecológica",
+  nome: "bis brechó",
   whatsapp: "5584998422170", // 55 + DDD + número
   modelo: "busto 80 cm, cintura 68 cm, quadril 100 cm",
   versaoDeTeste: false,
@@ -99,6 +99,20 @@ const PECAS = [
     estado: "nova",
     fotos: ["914678716903864.webp"],
     foco: "50% 55%",
+    vendida: false,
+  },
+  {
+    id: "saia-verde-militar",
+    nome: "Saia verde-militar",
+    categoria: "saias-e-shorts",
+    tamanho: "P",
+    preco: 10,
+    medidas: "",
+    tecido: "",
+    estado: "",
+    fotos: ["saia-verde-militar-1.webp"],
+    foco: "50% 50%",
+    semModelo: true,
     vendida: false,
   },
   {
