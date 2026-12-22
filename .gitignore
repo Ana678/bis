@@ -5,3 +5,6 @@ referencias/
 .vercel
 node_modules/
 .DS_Store
+
+# Originais do WhatsApp: o site usa as cópias .webp
+roupas/WhatsApp*

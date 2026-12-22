@@ -6,6 +6,14 @@
 
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const reais = (v) => `R$ ${v.toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0 })}`;
+  const precoDe = (p) => (p.preco == null ? "consulte" : reais(p.preco));
+  const tamanhoDe = (p) => p.tamanho || "a confirmar";
+  function totalDe(pecas) {
+    const comPreco = pecas.filter((p) => p.preco != null);
+    const soma = reais(comPreco.reduce((s, p) => s + p.preco, 0));
+    if (comPreco.length === pecas.length) return soma;
+    return comPreco.length ? `${soma} + a consultar` : "a consultar";
+  }
   const achar = (id) => PECAS.find((p) => p.id === id);
   const foto = (arquivo) => `roupas/${encodeURIComponent(arquivo)}`;
 
@@ -33,13 +41,12 @@
 
   function linkWhatsApp() {
     const pecas = sacola.map(achar);
-    const total = pecas.reduce((s, p) => s + p.preco, 0);
     const naInternet = location.protocol.startsWith("http");
     const linhas = pecas.map((p) => {
       const url = naInternet ? `\n${location.href.split("#")[0]}#/peca/${p.id}` : "";
-      return `• ${p.nome} (tamanho ${p.tamanho}): ${reais(p.preco)}${url}`;
+      return `• ${p.nome} (tamanho ${tamanhoDe(p)}): ${p.preco == null ? "preço a consultar" : reais(p.preco)}${url}`;
     });
-    const texto = `Oi! Vim pelo site da ${LOJA.nome} e quero estas peças:\n\n${linhas.join("\n")}\n\nTotal: ${reais(total)}\n\nAinda estão disponíveis?`;
+    const texto = `Oi! Vim pelo site da ${LOJA.nome} e quero estas peças:\n\n${linhas.join("\n")}\n\nTotal: ${totalDe(pecas)}\n\nAinda estão disponíveis?`;
     return `https://wa.me/${LOJA.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
   }
 
@@ -99,17 +106,17 @@
         <span class="balanco">${CABIDE}
           <span class="moldura">
             <img src="${foto(p.fotos[0])}" alt="" style="object-position:${esc(p.foco || "50% 50%")}" loading="lazy" width="1024" height="1280">
-            <span class="etiqueta">${p.vendida ? "vendida" : reais(p.preco)}</span>
+            <span class="etiqueta">${p.vendida ? "vendida" : precoDe(p)}</span>
           </span>
         </span>
         <strong>${esc(p.nome)}</strong>
-        <span class="tam">Tamanho ${esc(p.tamanho)}</span>
+        <span class="tam">Tamanho ${esc(tamanhoDe(p))}</span>
       </a>
     </li>`;
 
   let filtro = "todas";
   const letras = (p) => [p.filtro || p.tamanho].flat();
-  const serve = (p) => filtro === "todas" || letras(p).includes(filtro) || !letras(p).some((l) => TAMANHOS.includes(l));
+  const serve = (p) => filtro === "todas" || letras(p).includes(filtro) || !!p.tamanho && !letras(p).some((l) => TAMANHOS.includes(l));
   const daCategoria = (id) =>
     PECAS.filter((p) => p.categoria === id && serve(p)).sort((a, b) => !!a.vendida - !!b.vendida);
 
@@ -188,9 +195,9 @@
     const p = achar(id);
     if (!p) return naoAchei();
     const linhas = [
-      ["Tamanho", p.tamanho],
+      ["Tamanho", tamanhoDe(p)],
       ["Medidas", p.medidas],
-      ["Modelo", p.categoria === "acessorios" ? "" : LOJA.modelo],
+      ["Modelo", p.categoria === "acessorios" || p.semModelo ? "" : LOJA.modelo],
       ["Material", p.tecido],
       ["Estado", p.estado],
     ].filter(([, valor]) => valor);
@@ -203,7 +210,7 @@
         </div>
         <div class="ficha">
           <h1 tabindex="-1">${esc(p.nome)}</h1>
-          <p class="preco">${reais(p.preco)}</p>
+          <p class="preco">${precoDe(p)}</p>
           <dl>
             ${linhas.map(([nome, valor]) => `<dt>${nome}</dt><dd>${esc(valor)}</dd>`).join("")}
           </dl>
@@ -229,10 +236,10 @@
           <h1 tabindex="-1">sua sacola</h1>
           <ul class="itens">${pecas.map((p) => `
             <li><a href="#/peca/${p.id}" tabindex="-1" aria-hidden="true"><img src="${foto(p.fotos[0])}" alt="" style="object-position:${esc(p.foco || "50% 50%")}" width="1024" height="1280"></a>
-              <div><a href="#/peca/${p.id}"><strong>${esc(p.nome)}</strong></a><span>Tamanho ${esc(p.tamanho)}</span>
+              <div><a href="#/peca/${p.id}"><strong>${esc(p.nome)}</strong></a><span>Tamanho ${esc(tamanhoDe(p))}</span>
               <button type="button" data-tirar="${p.id}" aria-label="Tirar ${esc(p.nome)} da sacola">tirar</button></div>
-              <b>${reais(p.preco)}</b></li>`).join("")}</ul>
-          <p class="total"><span>total</span><span>${reais(pecas.reduce((s, p) => s + p.preco, 0))}</span></p>
+              <b>${precoDe(p)}</b></li>`).join("")}</ul>
+          <p class="total"><span>total</span><span>${totalDe(pecas)}</span></p>
         </div>
         <section class="fechar">
           <div class="fechar-gato"><img src="img/gato-celular.webp" alt="Gatinho laranja de óculos escuros ao telefone, cheio de sacolas" width="956" height="857"></div>
