@@ -1,0 +1,7 @@
+# Rascunhos e imagens de referência (de outras pessoas): ficam só no computador
+.superpowers/
+referencias/
+
+.vercel
+node_modules/
+.DS_Store
