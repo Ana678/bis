@@ -1,6 +1,9 @@
 .superpowers
 referencias
 README.md
-roupas/WhatsApp*
-roupas/*.jpeg
+docs
+/roupas
+src/assets/clothes/WhatsApp*
+src/assets/clothes/*.jpeg
+src/assets/clothes/*.jpg
 divulgacao

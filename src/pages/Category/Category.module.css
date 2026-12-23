@@ -1,0 +1,5 @@
+.empty {
+  max-width: 48ch;
+  padding: 50px var(--side-gutter) 36px;
+  font-size: 18px;
+}

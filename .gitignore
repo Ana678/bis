@@ -4,11 +4,15 @@ referencias/
 
 .vercel
 node_modules/
+dist/
+*.tsbuildinfo
 .DS_Store
 
 # Fotos originais: o site usa as cópias .webp
-roupas/WhatsApp*
-roupas/*.jpeg
+/roupas/
+src/assets/clothes/WhatsApp*
+src/assets/clothes/*.jpeg
+src/assets/clothes/*.jpg
 
 # Vídeos de divulgação: ficam só no computador
 divulgacao/

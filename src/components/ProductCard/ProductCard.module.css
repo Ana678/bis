@@ -1,0 +1,140 @@
+.card {
+  position: relative;
+  flex: none;
+  width: var(--card-grid-width, var(--card-width));
+  max-width: var(--card-max-width, none);
+  scroll-snap-align: start;
+}
+
+.card a {
+  display: block;
+  line-height: 1.35;
+}
+
+.card strong {
+  display: block;
+}
+
+.swing {
+  position: relative;
+  display: block;
+  transform-origin: 50% 3%;
+  transition: transform 0.35s ease-out;
+}
+
+.hanger {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-bottom: -8.6%;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.hanger rect {
+  fill: var(--red);
+  stroke: none;
+}
+
+.photoFrame {
+  position: relative;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.photoFrame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.tag {
+  position: absolute;
+  right: -8px;
+  bottom: -11px;
+  padding: 8px 13px 8px 26px;
+  background: var(--red);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: var(--heading-spacing);
+}
+
+.tag::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--light);
+}
+
+.size {
+  font-size: 15px;
+}
+
+.sold img {
+  opacity: 0.55;
+}
+
+.sold .tag {
+  background: var(--ink);
+}
+
+@media (hover: hover) {
+  .card a:hover .swing {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@media (min-width: 760px) {
+  .tag {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-appeared="true"] .swing {
+    animation: swing 1.5s calc(var(--order) * 80ms) ease-out backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swing {
+    transition: none;
+  }
+
+  .card a:hover .swing {
+    transform: none;
+  }
+}
+
+@keyframes swing {
+  0% {
+    transform: rotate(7deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+  72% {
+    transform: rotate(-1.5deg);
+  }
+  88% {
+    transform: rotate(0.6deg);
+  }
+  100% {
+    transform: none;
+  }
+}

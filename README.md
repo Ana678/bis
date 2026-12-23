@@ -1,27 +1,69 @@
 # Bis Brechó
 
-Site de brechó com vitrine, página da peça e sacola. O pedido é fechado pelo WhatsApp.
-Feito em HTML, CSS e JavaScript, sem instalação: abra o `index.html` no navegador.
+Loja de roupas femininas de segunda mão, com vitrine em forma de arara, página da peça e sacola. O pedido sai pronto para o WhatsApp, onde pagamento e entrega são combinados.
 
-## Pastas
+**No ar em [bis-brecho.vercel.app](https://bis-brecho.vercel.app)**
 
-| Onde | O que tem |
+![Vitrine, página da peça, sacola e janela de ajuda no celular](docs/celular.webp)
+
+## O que tem
+
+- Vitrine por categoria, com cabides que balançam e filtro por tamanho
+- Galeria com arraste e foto em tela cheia, com zoom por toque, pinça e rodinha
+- Sacola que continua lá na próxima visita e se atualiza entre abas
+- Mensagem do WhatsApp montada com as peças, os links e o total
+- Navegação por teclado, foco cuidado e respeito a quem prefere menos movimento
+
+![Vitrine no computador](docs/computador.webp)
+
+## Tecnologias
+
+React 19, TypeScript, Vite, React Router e CSS Modules. Testes com Vitest e Testing Library.
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+| Comando | O que faz |
 |---|---|
-| `pecas.js` | peças, preços, tamanhos e número do WhatsApp. **É o único arquivo do dia a dia.** |
-| `roupas/` | fotos das peças |
-| `img/` | gatos da entrada e da sacola |
-| `css/`, `js/` | visual e funcionamento do site |
-| `fontes/` | letras Caprasimo e Hanken Grotesk (licença SIL Open Font) |
+| `npm run dev` | abre o site no computador, atualizando a cada mudança |
+| `npm test` | roda os testes |
+| `npm run lint` | procura problemas no código |
+| `npm run build` | confere os tipos e gera a versão final em `dist/` |
 
-Ícones do carrinho, das setas, da lixeira e de fechar: [Lucide](https://lucide.dev) (licença ISC).
+## Organização
 
-## Dia a dia
+```
+src/
+  assets/       fotos das peças, gatinhos e fontes
+  data/         peças, categorias e dados da loja
+  types/        formato de uma peça
+  utils/        regras puras: preço, filtro, sacola, WhatsApp e zoom
+  contexts/     estado compartilhado: sacola, filtro, avisos e ajuda
+  hooks/        comportamentos: galeria, zoom, janelas e rolagem
+  components/   peças de interface, cada uma com seu estilo
+  pages/        vitrine, categoria, peça, sacola e não encontrada
+  styles/       cores, fontes e estilo geral
+```
 
-- **Vendeu uma peça:** em `pecas.js`, troque `vendida: false` por `vendida: true`.
-- **Peça nova:** ponha a foto em `roupas/`, copie um bloco em `pecas.js` e troque os dados.
-- **Link de uma peça para os stories:** abra a peça no site e copie o endereço.
+## Decisões
 
-## Publicar na Vercel
+- **Sem servidor.** O catálogo é um arquivo TypeScript: para uma loja pequena, editar um bloco e enviar basta, e o editor avisa se faltar algum dado.
+- **Regras fora dos componentes.** Total, filtro, limpeza da sacola e conta do zoom são funções puras, testadas sem precisar de tela.
+- **Context em vez de biblioteca de estado.** São quatro estados pequenos e independentes.
+- **`<dialog>` do navegador.** Foco preso, Esc e fundo escurecido já vêm prontos, sem dependência.
+- **Volta ao mesmo lugar.** Quem abre uma peça e volta encontra a vitrine e cada arara na posição em que deixou.
+- **Links antigos continuam valendo.** A primeira versão, em JavaScript puro, usava `/#/peca/nome`. Esses endereços já compartilhados levam à página nova.
 
-Importe o repositório, escolha **Other** em "Framework Preset" e deixe o build vazio.
-Cada mudança enviada ao GitHub atualiza o site.
+## Dia a dia da loja
+
+- **Vendeu uma peça:** em `src/data/products.ts`, troque `sold: false` por `sold: true`.
+- **Peça nova:** ponha a foto `.webp` em `src/assets/clothes/`, copie um bloco em `src/data/products.ts` e troque os dados.
+- **Publicar:** cada mudança enviada à `main` atualiza o site na Vercel. A configuração está em `vercel.json`.
+
+## Créditos
+
+Ícones [Lucide](https://lucide.dev) (ISC). Fontes Caprasimo e Hanken Grotesk (SIL Open Font License).

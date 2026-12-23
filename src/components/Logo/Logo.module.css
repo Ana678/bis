@@ -1,0 +1,39 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red);
+  font-family: var(--font-heading);
+  font-size: 27px;
+  line-height: 1.2;
+  letter-spacing: var(--heading-spacing);
+}
+
+.logo svg {
+  width: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 374px) {
+  .logo {
+    font-size: 22px;
+  }
+
+  .logo svg {
+    width: 26px;
+  }
+}
+
+@media (min-width: 760px) {
+  .logo {
+    font-size: 34px;
+  }
+
+  .logo svg {
+    width: 42px;
+  }
+}

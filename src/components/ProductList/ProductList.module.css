@@ -1,0 +1,55 @@
+.rack,
+.grid {
+  position: relative;
+  gap: 18px;
+  padding: 0 var(--side-gutter) 12px;
+}
+
+.rack {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-padding: 0 var(--side-gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.rack::-webkit-scrollbar {
+  display: none;
+}
+
+.grid {
+  --card-grid-width: auto;
+  --card-max-width: 260px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-width), 1fr));
+  row-gap: 34px;
+  margin: 30px 0 50px;
+}
+
+.grid > li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -100vw;
+  right: -100vw;
+  height: 4px;
+  background: var(--red);
+}
+
+@media (min-width: 760px) {
+  .rack {
+    gap: 28px;
+  }
+
+  .grid {
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rack {
+    scroll-behavior: auto;
+  }
+}

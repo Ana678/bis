@@ -1,0 +1,68 @@
+.rack {
+  margin-top: 34px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 var(--side-gutter) 14px;
+}
+
+.header h2 {
+  margin-right: auto;
+  font-size: 28px;
+}
+
+.header a {
+  padding: 8px 0;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.arrows {
+  display: none;
+  gap: 6px;
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 36px;
+  border: 1.5px solid var(--red);
+  border-radius: 18px;
+  color: var(--red);
+}
+
+.track {
+  position: relative;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--card-width) * 0.04);
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--red);
+}
+
+@media (min-width: 760px) {
+  .rack {
+    margin-top: 52px;
+  }
+
+  .header h2 {
+    font-size: 38px;
+  }
+
+  .arrows {
+    display: flex;
+  }
+}

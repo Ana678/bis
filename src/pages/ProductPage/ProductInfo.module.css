@@ -1,0 +1,45 @@
+.price {
+  margin-top: 8px;
+  color: var(--red);
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: var(--heading-spacing);
+}
+
+.sold {
+  color: var(--ink);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin-top: 16px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.details > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  border-top: 1.5px solid var(--line);
+}
+
+.details dt,
+.details dd {
+  padding: 10px 0;
+}
+
+.details dt {
+  padding-right: 20px;
+  font-weight: 600;
+}
+
+.details dd {
+  text-align: right;
+}
+
+.note {
+  margin: 14px 0 20px;
+  font-size: 15px;
+}

@@ -1,0 +1,29 @@
+.product {
+  padding-bottom: 50px;
+}
+
+.info {
+  margin-top: 24px;
+}
+
+@media (max-width: 759px) {
+  .product {
+    padding-bottom: 110px;
+  }
+}
+
+@media (min-width: 760px) {
+  .product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 56px;
+  }
+
+  .back {
+    grid-column: 1 / -1;
+  }
+
+  .info {
+    margin-top: 0;
+  }
+}
