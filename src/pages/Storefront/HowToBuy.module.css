@@ -1,0 +1,40 @@
+.howTo {
+  margin-top: 44px;
+  padding: 38px var(--side-gutter) 46px;
+  background: var(--pink);
+}
+
+.howTo h2 {
+  font-size: 28px;
+}
+
+.howTo ol {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.howTo li {
+  max-width: 36ch;
+}
+
+.howTo strong {
+  display: block;
+  font-size: 18px;
+}
+
+@media (min-width: 760px) {
+  .howTo {
+    margin-top: 64px;
+    padding-block: 54px 62px;
+  }
+
+  .howTo h2 {
+    font-size: 38px;
+  }
+
+  .howTo ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+}

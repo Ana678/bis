@@ -1,0 +1,13 @@
+@media (max-width: 759px) {
+  .action {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+    background: var(--light-glass);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}

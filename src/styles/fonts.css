@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Caprasimo;
+  src: url("../assets/fonts/caprasimo.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../assets/fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}

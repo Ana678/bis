@@ -1,0 +1,22 @@
+:root {
+  --red: #a3001b;
+  --dark-red: #7f0015;
+  --pink: #ffb9cf;
+  --light: #fbdce8;
+  --light-glass: rgb(251 220 232 / 0.78);
+  --ink: #3a0610;
+  --line: #d98ba3;
+
+  --font-heading: Caprasimo, Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --heading-spacing: -0.02em;
+
+  --side-gutter: max(18px, calc((100vw - 1160px) / 2));
+  --card-width: 156px;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --card-width: 224px;
+  }
+}

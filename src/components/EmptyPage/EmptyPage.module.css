@@ -1,0 +1,16 @@
+.empty {
+  padding: 36px 0 60px;
+}
+
+.empty p {
+  margin: 14px 0 24px;
+  font-size: 18px;
+}
+
+.action {
+  width: fit-content;
+}
+
+.action a {
+  padding-inline: 34px;
+}
