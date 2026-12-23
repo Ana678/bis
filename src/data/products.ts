@@ -362,7 +362,7 @@ export const PRODUCTS: Product[] = [
     category: "calcas",
     size: "P/36",
     filter: "P",
-    price: 25,
+    price: 20,
     measurements: "",
     fabric: "",
     condition: "",
