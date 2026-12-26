@@ -12,7 +12,7 @@ Loja de roupas femininas de segunda mão, com vitrine em forma de arara, página
 - Galeria com arraste e foto em tela cheia, com zoom por toque, pinça e rodinha
 - Sacola que continua lá na próxima visita e se atualiza entre abas
 - Mensagem do WhatsApp montada com as peças, os links e o total
-- Tema claro e escuro, que segue a configuração do aparelho
+- Tema claro por padrão, com tema escuro próprio nos navegadores de Android que escurecem sites sozinhos
 - Navegação por teclado, foco cuidado e respeito a quem prefere menos movimento
 
 ![Vitrine no computador](docs/computador.webp)
@@ -57,6 +57,7 @@ src/
 - **Context em vez de biblioteca de estado.** São quatro estados pequenos e independentes.
 - **`<dialog>` do navegador.** Foco preso, Esc e fundo escurecido já vêm prontos, sem dependência.
 - **Volta ao mesmo lugar.** Quem abre uma peça e volta encontra a vitrine e cada arara na posição em que deixou.
+- **Tema escuro só como exceção.** O script em `index.html` liga o tema escuro no Samsung Internet e no Instagram do Android, quando o aparelho está no modo escuro. Nos outros navegadores, o site pede para ficar claro.
 - **Links antigos continuam valendo.** A primeira versão, em JavaScript puro, usava `/#/peca/nome`. Esses endereços já compartilhados levam à página nova.
 
 ## Dia a dia da loja

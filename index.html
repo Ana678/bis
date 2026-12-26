@@ -5,9 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>bis brechó</title>
     <meta name="description" content="Roupas femininas de segunda mão: peças únicas, com pedido pelo WhatsApp." />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fbdce8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#22161d" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#fbdce8" />
+    <script>
+      if (
+        /Android.*(SamsungBrowser|Instagram)/.test(navigator.userAgent) &&
+        matchMedia("(prefers-color-scheme: dark)").matches
+      ) {
+        document.documentElement.dataset.theme = "dark";
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+        document.querySelector('meta[name="theme-color"]').content = "#22161d";
+      }
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
