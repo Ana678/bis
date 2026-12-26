@@ -46,7 +46,7 @@ export const PRODUCTS: Product[] = [
     condition: "",
     photos: ["808606477404686.webp"],
     focalPoint: "50% 40%",
-    sold: false,
+    sold: true,
   },
   {
     id: "blusa-gola-alta",
@@ -59,7 +59,7 @@ export const PRODUCTS: Product[] = [
     condition: "",
     photos: ["454612710535156.webp"],
     focalPoint: "50% 40%",
-    sold: false,
+    sold: true,
   },
   {
     id: "saia-xadrez",
