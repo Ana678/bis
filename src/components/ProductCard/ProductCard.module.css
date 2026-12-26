@@ -29,13 +29,13 @@
   width: 100%;
   margin-bottom: -8.6%;
   fill: none;
-  stroke: var(--red);
+  stroke: var(--rail);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
 .hanger rect {
-  fill: var(--red);
+  fill: var(--rail);
   stroke: none;
 }
 
@@ -87,7 +87,7 @@
 }
 
 .sold .tag {
-  background: var(--ink);
+  background: var(--muted);
 }
 
 @media (hover: hover) {

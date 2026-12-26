@@ -15,7 +15,7 @@
   display: none;
   margin: 0 26px 0 auto;
   padding: 10px 0;
-  color: var(--red);
+  color: var(--accent);
   font-weight: 600;
   font-size: 17px;
   text-decoration: underline;
@@ -47,7 +47,7 @@
 }
 
 .filled {
-  box-shadow: 0 0 0 3px rgb(163 0 27 / 0.2);
+  box-shadow: 0 0 0 3px rgb(var(--pulse) / 0.2);
 }
 
 @media (min-width: 760px) {
@@ -68,10 +68,10 @@
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(163 0 27 / 0.5);
+    box-shadow: 0 0 0 0 rgb(var(--pulse) / 0.5);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 11px rgb(163 0 27 / 0);
+    box-shadow: 0 0 0 11px rgb(var(--pulse) / 0);
   }
 }

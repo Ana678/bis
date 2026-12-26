@@ -35,7 +35,7 @@
   left: -100vw;
   right: -100vw;
   height: 4px;
-  background: var(--red);
+  background: var(--rail);
 }
 
 @media (min-width: 760px) {

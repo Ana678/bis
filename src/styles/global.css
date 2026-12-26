@@ -12,7 +12,6 @@
 
 html {
   background: var(--light);
-  color-scheme: only light;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -63,7 +62,7 @@ h2 {
   font-weight: 400;
   letter-spacing: var(--heading-spacing);
   line-height: 1;
-  color: var(--red);
+  color: var(--accent);
   text-wrap: balance;
 }
 
@@ -83,7 +82,7 @@ body::after,
   content: "";
   z-index: -1;
   pointer-events: none;
-  opacity: 0.26;
+  opacity: var(--grain);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .64  0 0 0 0 0  0 0 0 0 .12  12 0 0 0 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E")
     0 0 / 256px;
   animation: paper 0.5s steps(1, end) infinite;

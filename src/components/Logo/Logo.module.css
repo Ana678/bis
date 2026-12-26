@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--red);
+  color: var(--accent);
   font-family: var(--font-heading);
   font-size: 27px;
   line-height: 1.2;

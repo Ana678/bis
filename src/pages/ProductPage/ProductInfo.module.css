@@ -1,6 +1,6 @@
 .price {
   margin-top: 8px;
-  color: var(--red);
+  color: var(--accent);
   font-family: var(--font-heading);
   font-size: 30px;
   line-height: 1.2;

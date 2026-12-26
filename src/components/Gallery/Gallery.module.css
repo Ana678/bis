@@ -52,7 +52,7 @@
   height: 38px;
   border-radius: 50%;
   background: var(--light);
-  color: var(--red);
+  color: var(--accent);
   pointer-events: none;
 }
 
@@ -75,7 +75,7 @@
 }
 
 .thumbnails [aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--red);
+  box-shadow: 0 0 0 3px var(--accent);
 }
 
 @media (min-width: 760px) {

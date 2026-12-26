@@ -16,7 +16,7 @@
 
 .header a {
   padding: 8px 0;
-  color: var(--red);
+  color: var(--accent);
   font-weight: 600;
   font-size: 15px;
   text-decoration: underline;
@@ -34,9 +34,9 @@
   place-items: center;
   width: 58px;
   height: 36px;
-  border: 1.5px solid var(--red);
+  border: 1.5px solid var(--accent);
   border-radius: 18px;
-  color: var(--red);
+  color: var(--accent);
 }
 
 .track {
@@ -50,7 +50,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--red);
+  background: var(--rail);
 }
 
 @media (min-width: 760px) {

@@ -16,7 +16,7 @@
 }
 
 .help::backdrop {
-  background: rgb(58 6 16 / 0.6);
+  background: var(--backdrop);
 }
 
 .header {
@@ -54,7 +54,7 @@
   height: 40px;
   border-radius: 50%;
   background: var(--light);
-  color: var(--red);
+  color: var(--accent);
 }
 
 .body {

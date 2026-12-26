@@ -7,7 +7,7 @@
   z-index: 5;
   padding: 12px 22px;
   border-radius: 26px;
-  background: var(--ink);
+  background: var(--muted);
   color: #fff;
   font-weight: 600;
   white-space: nowrap;

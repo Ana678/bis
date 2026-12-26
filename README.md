@@ -12,6 +12,7 @@ Loja de roupas femininas de segunda mão, com vitrine em forma de arara, página
 - Galeria com arraste e foto em tela cheia, com zoom por toque, pinça e rodinha
 - Sacola que continua lá na próxima visita e se atualiza entre abas
 - Mensagem do WhatsApp montada com as peças, os links e o total
+- Tema claro e escuro, que segue a configuração do aparelho
 - Navegação por teclado, foco cuidado e respeito a quem prefere menos movimento
 
 ![Vitrine no computador](docs/computador.webp)
@@ -62,6 +63,7 @@ src/
 
 - **Vendeu uma peça:** em `src/data/products.ts`, troque `sold: false` por `sold: true`.
 - **Peça nova:** ponha a foto `.webp` em `src/assets/clothes/`, copie um bloco em `src/data/products.ts` e troque os dados.
+- **Promoção:** em `src/data/promotion.ts`, mude as quantidades e os descontos, do menor para o maior. Para encerrar, deixe a lista vazia: `[]`.
 - **Publicar:** cada mudança enviada à `main` atualiza o site na Vercel. A configuração está em `vercel.json`.
 
 ## Créditos

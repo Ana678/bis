@@ -1,6 +1,3 @@
-/* Promoção por quantidade: count é o mínimo de peças e percent é o desconto.
-   Mantenha em ordem crescente. Acabou a promoção: deixe a lista vazia, []. */
-
 export interface PromotionTier {
   count: number;
   percent: number;

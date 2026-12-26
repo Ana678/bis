@@ -1,4 +1,6 @@
 :root {
+  color-scheme: only light;
+
   --red: #a3001b;
   --dark-red: #7f0015;
   --pink: #ffb9cf;
@@ -6,6 +8,13 @@
   --light-glass: rgb(251 220 232 / 0.78);
   --ink: #3a0610;
   --line: #d98ba3;
+  --accent: var(--red);
+  --rail: var(--red);
+  --blob: var(--pink);
+  --muted: var(--ink);
+  --backdrop: rgb(58 6 16 / 0.6);
+  --pulse: 163 0 27;
+  --grain: 0.26;
 
   --font-heading: Caprasimo, Georgia, serif;
   --font-body: "Hanken Grotesk", system-ui, sans-serif;
@@ -13,6 +22,27 @@
 
   --side-gutter: max(18px, calc((100vw - 1160px) / 2));
   --card-width: 156px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --red: #a93a54;
+    --dark-red: #bf4c67;
+    --pink: #3a2631;
+    --light: #22161d;
+    --light-glass: rgb(34 22 29 / 0.82);
+    --ink: #f7e9e6;
+    --line: #5f4350;
+    --accent: #f0b3bf;
+    --rail: #74505f;
+    --blob: #e9b6bf;
+    --muted: #6a4f59;
+    --backdrop: rgb(12 7 10 / 0.72);
+    --pulse: 240 179 191;
+    --grain: 0;
+  }
 }
 
 @media (min-width: 760px) {

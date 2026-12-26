@@ -54,7 +54,7 @@
   width: 122%;
   height: 88%;
   overflow: visible;
-  fill: var(--pink);
+  fill: var(--blob);
 }
 
 .cat img {
