@@ -40,7 +40,7 @@
   --muted: #6a4f59;
   --backdrop: rgb(12 7 10 / 0.72);
   --pulse: 240 179 191;
-  --grain: 0;
+  --grain: 0.4;
 }
 
 @media (min-width: 760px) {
