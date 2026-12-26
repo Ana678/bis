@@ -15,10 +15,10 @@ describe("formato", () => {
     expect(formatSize(createProduct({ size: "" }))).toBe("a confirmar");
   });
 
-  it("soma o total e avisa quando falta algum preço", () => {
+  it("soma o total com desconto e avisa quando falta algum preço", () => {
     const products = [createProduct({ price: 10 }), createProduct({ price: 15 })];
-    expect(formatTotal(products)).toBe("R$ 25");
-    expect(formatTotal([...products, unpriced])).toBe("R$ 25 + a consultar");
+    expect(formatTotal(products)).toBe("R$ 23,75");
+    expect(formatTotal([...products, unpriced])).toBe("R$ 22,50 + a consultar");
     expect(formatTotal([unpriced])).toBe("a consultar");
   });
 });

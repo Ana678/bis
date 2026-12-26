@@ -37,7 +37,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "blusa-azul-amarrar",
-    name: "Blusa azul de amarrar",
+    name: "Blusa azul de amarrar (Nova)",
     category: "blusas",
     size: "Único",
     price: 20,
@@ -199,7 +199,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "cropped-verde-limao",
-    name: "Cropped verde-limão com argola de coração",
+    name: "Cropped verde-limão com argola de coração (Novo)",
     category: "blusas",
     size: "P/36",
     filter: "P",
@@ -260,7 +260,7 @@ export const PRODUCTS: Product[] = [
     name: "Camisa branca cropped",
     category: "blusas",
     size: "P",
-    price: 25,
+    price: 20,
     measurements: "",
     fabric: "",
     condition: "",
@@ -358,7 +358,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "calca-legging-creme",
-    name: "Legging térmica bege",
+    name: "Legging térmica bege (Nova)",
     category: "calcas",
     size: "P/36",
     filter: "P",

@@ -1,0 +1,35 @@
+.summary {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 2px solid var(--red);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.discount {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  color: var(--red);
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: var(--heading-spacing);
+}
+
+.next {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--pink);
+  font-weight: 600;
+  text-align: center;
+}

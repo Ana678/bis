@@ -7,18 +7,6 @@
   margin-top: 20px;
 }
 
-.total {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 14px;
-  border-top: 2px solid var(--red);
-  color: var(--red);
-  font-family: var(--font-heading);
-  font-size: 28px;
-  line-height: 1.2;
-  letter-spacing: var(--heading-spacing);
-}
-
 @media (min-width: 760px) {
   .bag {
     grid-template-columns: minmax(0, 1.3fr) minmax(300px, 420px);

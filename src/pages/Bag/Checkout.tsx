@@ -21,6 +21,9 @@ export function Checkout({ products }: { products: Product[] }) {
           Seu pedido vai pronto para o WhatsApp. Lá a gente confirma se a peça ainda está disponível
           e combina pagamento e entrega.
         </p>
+        <p>
+          <strong>Reservas mediante pagamento.</strong>
+        </p>
         <WhatsAppButton href={getOrderLink(products)}>chamar no WhatsApp</WhatsAppButton>
         <div className={styles.help}>
           <HelpButton>como funciona a compra?</HelpButton>

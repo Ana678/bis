@@ -5,11 +5,11 @@ import { Page } from "@/components/Page/Page";
 import { useBag } from "@/hooks/useBag";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useToast } from "@/hooks/useToast";
-import { formatTotal } from "@/utils/format";
 import { focusHeading } from "@/utils/motion";
 import styles from "./Bag.module.css";
 import { BagItem } from "./BagItem";
 import { Checkout } from "./Checkout";
+import { Summary } from "./Summary";
 
 export function Bag() {
   const { products, remove } = useBag();
@@ -44,10 +44,7 @@ export function Bag() {
               />
             ))}
           </ul>
-          <p className={styles.total}>
-            <span>total</span>
-            <span>{formatTotal(products)}</span>
-          </p>
+          <Summary products={products} />
         </div>
         <Checkout products={products} />
       </div>
