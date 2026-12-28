@@ -128,7 +128,7 @@ export const PRODUCTS: Product[] = [
     condition: "",
     photos: ["547672236030614.webp", "531642951860133.webp"],
     focalPoint: "50% 55%",
-    sold: false,
+    sold: true,
   },
   {
     id: "vestido-preto-formal",
