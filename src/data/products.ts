@@ -445,7 +445,7 @@ export const PRODUCTS: Product[] = [
     ],
     focalPoint: "50% 50%",
     hideModel: true,
-    sold: false,
+    sold: true,
   },
   {
     id: "vestido-branco-corset",
