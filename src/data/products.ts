@@ -253,7 +253,7 @@ export const PRODUCTS: Product[] = [
     photos: ["top-croche-verde-1.webp", "top-croche-verde-2.webp"],
     focalPoint: "50% 45%",
     hideModel: true,
-    sold: false,
+    sold: true,
   },
   {
     id: "camisa-branca-cropped",
